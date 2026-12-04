@@ -1,32 +1,30 @@
-# iNotebook AI — Cloud Knowledge & Semantic Note Assistant
+# iNotebook — AI-Powered Cloud Knowledge Workspace
 
-An AI-powered full-stack MERN knowledge workspace that combines secure CRUD note management with **Retrieval-Augmented Generation (RAG) semantic search** and **structured LLM summarization** powered by Google Gemini.
-
-> **Live Demo:** `[Add your Vercel URL here after deployment]` *(Includes a 1-click **Try Instant Demo** workspace with pre-seeded technical notes—no signup required)*
+**Live App:** [https://i-notebook-ashy.vercel.app](https://i-notebook-ashy.vercel.app)  
+**Instant Recruiter Access:** Click **"Try Instant Demo (No Signup)"** on the login screen to explore a pre-seeded technical workspace with full RAG search and AI summarization.
 
 ---
 
-## Key Features
+## Key Engineering Highlights
 
-- **RAG Semantic Search ("Ask Your Notes"):** Automatically embeds note titles and contents into dense vector representations using `gemini-embedding-001` at write-time. User queries are embedded and ranked via cosine similarity to synthesize grounded answers with source attribution and similarity percentages.
-- **One-Click AI Summarizer & Smart Tagger:** Uses `gemini-3.5-flash-lite` with strict JSON schema validation (`responseSchema`) to generate concise 1–2 sentence TL;DR summaries and 3–4 topic tags per note.
-- **1-Click Recruiter Demo Mode:** Dedicated `/api/auth/demo-login` endpoint that automatically provisions and seeds a sample technical workspace if empty, enabling instant exploration without manual registration.
-- **Modern SaaS UI with Persistent Dark/Light Mode:** Built with React, Context API, dynamic category filter pills, instant keyword/tag filtering, and `localStorage`-persisted light/dark themes.
-- **Production Backend Hardening:** Stateless JWT authentication with 7-day expiration, `bcryptjs` password hashing, `helmet` HTTP security headers, `express-rate-limit` brute-force/quota protection, input validation via `express-validator`, and compound MongoDB indexes.
+* **Semantic RAG Search (`gemini-embedding-001`):** Automatically generates vector embeddings when notes are created or updated and ranks notes by cosine similarity to answer natural-language queries across the user's knowledge base.
+* **Structured AI Summarization & Auto-Tagging (`gemini-3.5-flash-lite`):** Uses strict JSON-schema structured outputs to extract concise bullet summaries and normalized technical tags in a single pass.
+* **1-Click Recruiter Demo Sandbox:** Dedicated `/api/auth/demo-login` endpoint that provisions an isolated demo session pre-populated with technical notes on Dynamic Programming, Segment Trees, Explainable AI (SHAP), and System Design.
+* **Production Hardening:** Secured with JWT authentication, `bcryptjs` password hashing, `helmet` HTTP security headers, `express-rate-limit` brute-force protection, strict CORS origin validation, and persistent light/dark UI theming.
 
 ---
 
 ## System Architecture
 
-```text
-React Frontend (Vercel)
-   │  REST API + JWT (auth-token header)
-   ▼
-Node.js / Express Backend (Render)
-   ├── /api/auth/*   ──► bcryptjs + JWT + Auto-Seeded Demo Login
-   ├── /api/notes/*  ──► Compound-Indexed CRUD + Tag/Keyword Filtering
-   ├── /ai-enhance   ──► Gemini 3.5 Flash-Lite (Structured JSON Summary & Tags)
-   └── /ask (RAG)    ──► gemini-embedding-001 + Cosine Similarity + Grounded Q&A
-   │
-   ▼
-MongoDB Atlas (Users, Notes, AI Metadata & Vector Embeddings)
+* **Frontend:** React 18, React Router v6, Context API, Bootstrap 5 (hosted on **Vercel**)
+* **Backend:** Node.js, Express.js, Mongoose ODM, Google GenAI SDK (`@google/genai`) (hosted on **Render**)
+* **Database:** MongoDB Atlas (Cloud cluster storing user credentials, notes, tags, and embedding vectors)
+
+---
+
+## Local Development Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/abhishekahiirwar/iNotebook.git](https://github.com/abhishekahiirwar/iNotebook.git)
+   cd iNotebook

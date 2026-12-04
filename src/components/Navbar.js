@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
-  const history = useNavigate();
+  const navigate = useNavigate();
   const location = useLocation();
   const [theme, setTheme] = useState(
     () => localStorage.getItem("theme") || "light"
@@ -17,15 +17,22 @@ const Navbar = () => {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
+  const token = localStorage.getItem("token");
+  const isDemo = localStorage.getItem("isDemo") === "true";
+
   const handleLogout = () => {
     localStorage.removeItem("token");
-    history("/login");
+    localStorage.removeItem("isDemo");
+    navigate("/login");
   };
 
   return (
     <nav className="navbar navbar-expand-lg navbar-dark navbar-modern sticky-top py-2">
       <div className="container">
-        <Link className="navbar-brand fw-bold d-flex align-items-center gap-2" to="/">
+        <Link
+          className="navbar-brand fw-bold d-flex align-items-center gap-2"
+          to="/"
+        >
           <span
             className="badge rounded-3 px-2 py-1"
             style={{ backgroundColor: "#4f46e5", fontSize: "0.9rem" }}
@@ -65,27 +72,36 @@ const Navbar = () => {
           </ul>
 
           <div className="d-flex align-items-center gap-2">
+            {token && isDemo && (
+              <span className="badge rounded-pill bg-warning text-dark px-3 py-2 fw-semibold">
+                Demo Mode
+              </span>
+            )}
+
             <button
               type="button"
               onClick={toggleTheme}
-              className="btn btn-outline-light btn-sm px-3"
-              title="Switch Theme"
+              className="btn btn-outline-light btn-sm"
             >
-              {theme === "light" ? "🌙 Dark" : "☀️ Light"}
+              {theme === "dark" ? "☀️ Light" : "🌙 Dark"}
             </button>
 
-            {!localStorage.getItem("token") ? (
+            {!token ? (
               <>
-                <Link className="btn btn-outline-light btn-sm px-3" to="/login">
+                <Link className="btn btn-outline-light btn-sm" to="/login">
                   Log in
                 </Link>
-                <Link className="btn btn-indigo btn-sm px-3" to="/signup">
+                <Link className="btn btn-primary btn-sm" to="/signup">
                   Get Started
                 </Link>
               </>
             ) : (
-              <button onClick={handleLogout} className="btn btn-outline-light btn-sm px-3">
-                Logout
+              <button
+                type="button"
+                onClick={handleLogout}
+                className={`btn btn-sm ${isDemo ? "btn-outline-warning" : "btn-outline-light"}`}
+              >
+                {isDemo ? "Exit Demo" : "Logout"}
               </button>
             )}
           </div>
